@@ -1,7 +1,6 @@
-import Zepr = require('zepr.ts');
+import * as Zepr from 'zepr.ts';
 
-import Worker from 'worker-loader!./worker/worker';
-import Types = require('./types');
+import * as Types from './types';
 
 import { Engine } from './engine';
 import { GridSprite, MenuSprite, ColorPickerSprite } from './view';
@@ -120,7 +119,7 @@ class GridScreen implements Zepr.GameScreen, Zepr.ClickListener, Zepr.DragListen
 
         // Start worker
         if (this.worker == null) {
-            this.worker = new Worker();
+            this.worker = new Worker(new URL(/* webpackChunkName: "worker" */ './worker/worker.ts', import.meta.url));
             this.worker.addEventListener('message', 
                 (event: MessageEvent): void => {
                     let message = <Types.Message>event.data;

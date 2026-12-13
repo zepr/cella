@@ -1,4 +1,4 @@
-import Zepr = require('zepr.ts');
+import * as Zepr from 'zepr.ts';
 
 /**
  * Customized loader screen
