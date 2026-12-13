@@ -1,15 +1,15 @@
 {
     "compilerOptions": {
-        "target": "es5",
+        "target": "es2016",
         "module": "commonjs",
+        "strict": false,
         "sourceMap": true,
         "rootDir": "src",
         "outDir": "dist",
         "lib": [
             "es2016",
-            "dom",
-            "webworker"
-        ]        
+            "dom"
+        ]
     },
     "exclude": [
         "node_modules"

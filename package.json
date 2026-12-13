@@ -1,6 +1,6 @@
 {
   "name": "cella",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "Un automate cellulaire programmable",
   "main": "index.html",
   "scripts": {
@@ -14,15 +14,14 @@
   "author": "Glenn Sanson",
   "license": "GPL-3.0-or-later",
   "devDependencies": {
-    "browser-sync": "^2.26.5",
-    "browser-sync-webpack-plugin": "^2.2.2",
-    "clean-webpack-plugin": "^0.1.19",
-    "copy-webpack-plugin": "^4.5.1",
-    "ts-loader": "^4.2.0",
-    "typescript": "^2.8.3",
-    "webpack": "^4.6.0",
-    "webpack-cli": "^3.1.0",
-    "worker-loader": "^1.1.1"
+    "browser-sync": "^3.0.4",
+    "browser-sync-webpack-plugin": "^2.4.0",
+    "copy-webpack-plugin": "^14.0.0",
+    "ts-loader": "^9.6.2",
+    "typescript": "^6.0.3",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "worker-loader": "^3.0.8"
   },
   "dependencies": {
     "zepr.ts": "0.3.1"

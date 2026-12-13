@@ -1,6 +1,6 @@
 import Zepr = require('zepr.ts');
 
-import Worker = require('worker-loader!./worker/worker');
+import Worker from 'worker-loader!./worker/worker';
 import Types = require('./types');
 
 import { Engine } from './engine';

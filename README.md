@@ -40,6 +40,11 @@ Les fichiers générés (répertoire ```/dist```) sont directement exploitables 
 
 ## Changelog
 
+### 0.0.9 - 2026.12.13
+
+Rédémarrage du projet
+Mise à jour des bibliothèques utilisées
+
 ### 0.0.8 - 2019.02.09
 
 Passage à `zepr.ts@0.3.1`
