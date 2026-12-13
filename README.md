@@ -40,10 +40,11 @@ Les fichiers générés (répertoire ```/dist```) sont directement exploitables 
 
 ## Changelog
 
-### 0.0.9 - 2026.12.13
+### 0.1.0 - 2026.12.13
 
-Rédémarrage du projet
-Mise à jour des bibliothèques utilisées
+Redémarrage du projet
+- Mise à jour des bibliothèques utilisées
+- Editeur de règles v1
 
 ### 0.0.8 - 2019.02.09
 

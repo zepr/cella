@@ -1,6 +1,6 @@
 {
   "name": "cella",
-  "version": "0.0.9",
+  "version": "0.1.0",
   "description": "Un automate cellulaire programmable",
   "main": "index.html",
   "scripts": {
