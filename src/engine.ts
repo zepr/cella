@@ -12,8 +12,10 @@ export class Engine {
     public constructor(private grid: Array<Array<number>>, rawRules: Array<string>, private colors: number) {
 
         this.rules = new Array<Rule>();
-        rawRules.forEach((rule: string):void => {
-            this.rules.push(new Rule(rule));
+        rawRules.forEach((rule: string): void => {
+            if (Rule.isValid(rule)) {
+                this.rules.push(new Rule(rule));
+            }
         });
 
         this.updateGrid(grid);

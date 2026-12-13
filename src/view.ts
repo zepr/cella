@@ -279,8 +279,9 @@ export class GridSprite extends Zepr.RawSprite<Zepr.Rectangle> {
 
             for (let i: number = 0; i <= dim; i++) {
 
-                if (this.grid[x][y] > 0) {
-                    context.fillStyle = GridSprite.COLORS[this.grid[x][y]];
+                let cellColor: number = this.grid[x][y] & 0xF;
+                if (cellColor > 0) {
+                    context.fillStyle = GridSprite.COLORS[cellColor];
                     //context.fillStyle = GridSprite.COLORS[((x + y) % 8) + 1];
                     context.fillRect(currentX, currentY, this.zoom, this.zoom);
                 }

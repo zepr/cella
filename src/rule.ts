@@ -100,6 +100,18 @@ export class Rule {
     private actionType: ActionType;
     private actionValue: number;
 
+    public static isValid(rule: string): boolean {
+        if (!rule || rule.length != 6) {
+            return false;
+        }
+        return Rule.NEIGHBORS.indexOf(rule[0]) != -1
+            && Rule.TARGET_CELL.indexOf(rule[1]) != -1
+            && Rule.OPERAND.indexOf(rule[2]) != -1
+            && Rule.OPERATOR.indexOf(rule[3]) != -1
+            && Rule.OPERAND.indexOf(rule[4]) != -1
+            && Rule.ACTION.indexOf(rule[5]) != -1;
+    }
+
     constructor(private rule: string) {
         // length
         if (this.rule.length != 6) {
@@ -178,7 +190,7 @@ export class Rule {
 
         // Right Operand [....X.]
         if (Rule.OPERAND.indexOf(this.rule[4]) == -1) {
-            this.fail('Invalid left operand [' + this.rule[4] + ']');
+            this.fail('Invalid right operand [' + this.rule[4] + ']');
         }
         idx = Rule.OPERAND_NUMERIC.indexOf(this.rule[4]);
         if (idx > -1) {
@@ -196,7 +208,7 @@ export class Rule {
                     this.rightOperandValue = idx;    
                 } else {
                     idx = Rule.OPERAND_OTHER.indexOf(this.rule[4]);
-                    this.leftOperandType = Rule.OPERAND_OTHER_TYPE[idx];
+                    this.rightOperandType = Rule.OPERAND_OTHER_TYPE[idx];
                     // this.rightOperandValue undefined
                 }
             }
@@ -337,12 +349,12 @@ export class Rule {
                 // Any cell => No filter
             break;
             case TargetType.Marked:
-                if ((mark && this.targetValue) == 0) {
+                if ((mark & this.targetValue) == 0) {
                     return -1;
                 }
             break;
             case TargetType.NotMarked:
-                if ((mark && this.targetValue) > 0) {
+                if ((mark & this.targetValue) > 0) {
                     return -1;
                 }
             break;
@@ -356,10 +368,10 @@ export class Rule {
         // Operation
         switch (this.operator) {
             case 'M':
-                if (op1 % op2 != 0) return -2;
+                if (op2 == 0 || op1 % op2 != 0) return -2;
             break;
             case 'N':
-                if (op1 % op2 == 0) return -2;
+                if (op2 == 0 || op1 % op2 == 0) return -2;
             break;
             case '>':
                 if (op1 <= op2) return -2;
@@ -398,7 +410,7 @@ export class Rule {
             returnValue = Math.max(0, returnValue - 1);
             break;
             case ActionType.CycleNextColor:
-                returnValue = (returnValue + 1) % maxColor;
+                returnValue = (returnValue + 1) % (maxColor + 1);
             break;
             case ActionType.CyclePreviousColor:
                 returnValue--;

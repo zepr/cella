@@ -7,6 +7,7 @@ import { Engine } from './engine';
 import { GridSprite, MenuSprite, ColorPickerSprite } from './view';
 import { CellaLoaderScreen } from './loader';
 import { LoadScreen } from './loadstore';
+import { RuleEditorScreen, RulesConfig } from './ruleEditor';
 
 import { Export, StoreData } from './export';
 
@@ -88,7 +89,13 @@ class GridScreen implements Zepr.GameScreen, Zepr.ClickListener, Zepr.DragListen
 
             Export.storeData = null; // Reset
 
-        } else { // Back to screen (no modification)
+        } else { // Back to screen (check for updated rules)
+            let rulesResult: RulesConfig = engine.getData('rulesResult');
+            if (rulesResult) {
+                this.rules = rulesResult.rules;
+                this.colorsAvailable = rulesResult.colors;
+                engine.setData('rulesResult', null);
+            }
             engine.setZoom(this.gridSprite.getZoom());
         }
 
@@ -339,6 +346,21 @@ class GridScreen implements Zepr.GameScreen, Zepr.ClickListener, Zepr.DragListen
                 break;
                 case 4:
                     // Rule editor
+
+                    // Stop loop
+                    if (this.looping) {
+                        this.worker.postMessage(new Types.Message(Types.WorkerCommand.Stop));
+                        this.menuSprite.setLooping(false);
+                        this.looping = false;
+                    }
+
+                    engine.setData('rulesConfig', <RulesConfig>{
+                        rules: this.rules.slice(),
+                        colors: this.colorsAvailable
+                    });
+
+                    // Call rule editor screen
+                    engine.start('rules');
                 break;
                 default:
                     // WTF?
@@ -380,5 +402,6 @@ window.onload = () => {
     let engine = new Zepr.Engine(512, 512, new CellaLoaderScreen());
     engine.addScreen('main', new GridScreen());
     engine.addScreen('load', new LoadScreen());
+    engine.addScreen('rules', new RuleEditorScreen());
     engine.start('main');
 };
